@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>اختبار الأحياء · الغدد الصماء والهرمونات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e2f5a 0%, #0f2a3f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .quiz-container {
+            max-width: 950px;
+            width: 100%;
+            background: #ffffffef;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(220, 180, 80, 0.5);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .header {
+            background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%);
+            padding: 18px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ffbf69;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff6e0;
+            text-shadow: 2px 2px 0 #a03e1a;
+        }
+
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            margin-top: 12px;
+        }
+
+        .header-icons i {
+            font-size: 1.5rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-icons .fa-thyroid { color: #f9c74f; }
+        .header-icons .fa-adrenal { color: #f9844a; }
+        .header-icons .fa-brain { color: #90be6d; }
+        .header-icons .fa-heartbeat { color: #f94144; }
+
+        .header p {
+            color: #ffefcf;
+            font-weight: 500;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.25);
+            display: inline-block;
+            padding: 4px 20px;
+            border-radius: 60px;
+        }
+
+        .settings-bar {
+            background: #eef2f9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #f3bc6e;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c3e4e;
+        }
+
+        .settings-item i {
+            font-size: 1.3rem;
+            color: #c4450c;
+        }
+
+        .settings-item select, .toggle-switch {
+            background: white;
+            border: 1px solid #d98e3a;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+        }
+
+        .toggle-switch input {
+            accent-color: #e67e22;
+            width: 34px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf9f0;
+            border-bottom: 2px solid #ffcf9a;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 700;
+            color: #5f4c2b;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff5e6;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab i {
+            margin-left: 6px;
+        }
+        .nav-tab.active {
+            color: #c95a0f;
+            border-bottom: 3px solid #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            background: #fefdf7;
+            padding: 22px 20px 30px;
+            min-height: 550px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0b074;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .difficulty-badge {
+            background: #f1dbc0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: #a5581a;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 32px;
+            box-shadow: 0 6px 0 #e0c8a8;
+            border: 1px solid #f2c98b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2f3a;
+            line-height: 1.5;
+        }
+
+        .question-image {
+            text-align: center;
+            margin: 15px 0 10px;
+            background: #f9f3e8;
+            border-radius: 28px;
+            padding: 15px;
+            border: 1px solid #e0b074;
+        }
+        .question-image img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .option-btn {
+            background: #f2efe7;
+            border: 2px solid #e1b577;
+            color: #2c3e2f;
+            padding: 14px 8px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #bfa06b;
+        }
+        .option-btn.selected {
+            background: #f3b268;
+            border-color: #d35400;
+            color: white;
+            box-shadow: 0 0 0 2px #f7bc6c;
+        }
+
+        .answer-box {
+            background: #fef3e0;
+            border-right: 10px solid #e67e22;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+            text-align: right;
+        }
+        .answer-box.correct {
+            border-right-color: #2ecc71;
+            background: #e6f7ec;
+        }
+        .answer-box.wrong {
+            border-right-color: #e74c3c;
+            background: #ffe7e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .nav-btn {
+            background: #dfc9aa;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #3e2a1b;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #a98154;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a98154;}
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats-card {
+            background: #fcf8f0;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #e2bc84;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #efd5b5;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0 15px;
+        }
+        .social-link {
+            font-size: 2rem;
+            color: #b75f2a;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #a57748;
+        }
+        @media (max-width: 560px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-droplet"></i> اختبار الأحياء <i class="fas fa-hormone"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-thyroid"></i>
+            <i class="fas fa-adrenal"></i>
+            <i class="fas fa-brain"></i>
+            <i class="fas fa-heartbeat"></i>
+        </div>
+        <p>الغدد الصماء · الهرمونات · تنظيم الجسم · الأمراض الجلدية والسرطان</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="16" selected>16 سؤالاً (الكل)</option><option value="8">8 أسئلة</option><option value="10">10 أسئلة</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ غير محدود</option><option value="20">20 دقيقة</option><option value="45" selected>45 دقيقة</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 متنوع (سهل/متوسط)</option><option value="easy">🟢 أسئلة سهلة</option><option value="hard">🔴 أسئلة صعبة</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>تغذية فورية</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> الاختبار</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> الإحصائيات</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> إعدادات</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // بنك الأسئلة الكامل:
+    // 1. الأسئلة الجديدة س3، س4، س5 (تعتمد على صورة الغدد - نفس الصورة لكل سؤال)
+    // 2. السؤال الأصلي س10 (هرمون مرقم 1)
+    // 3. الأسئلة من س9 إلى س20 من الملف الأصلي (بدون صور)
+    // ============================================================
+
+    // عنوان الصورة الثابتة للأسئلة 3 و 4 و 5
+    const GLANDS_IMAGE_URL = "https://i.ibb.co/GQsfDg9Q/3.png";
+    // عنوان الصورة للسؤال 10
+    const HORMONE_IMAGE_URL = "https://i.ibb.co/mVJJRVSd/10.png";
+
+    const FULL_QUESTION_SET = [
+        // ---------- الأسئلة الجديدة (س3، س4، س5) ----------
+        {
+            id: 3,
+            text: "بالاعتماد على الشكل المجاور، الغدة المشار إليها بالرقم (4) هي:",
+            options: ["غدة نخامية", "غدة درقية", "غدة زعتريهة", "غدة كظرية"],
+            answer: "غدة كظرية",
+            level: "medium",
+            hasImage: true,
+            imageUrl: GLANDS_IMAGE_URL,
+            explanation: "الغدة الكظرية (Adrenal gland) تقع فوق الكلى، وتفرز هرمونات مثل الأدرينالين والكورتيزول."
+        },
+        {
+            id: 4,
+            text: "بالاعتماد على الشكل المجاور، الغدة المشار إليها بالرقم (5) هي:",
+            options: ["غدة نخامية", "غدة درقية", "غدة زعتريهة", "غدة كظرية"],
+            answer: "غدة درقية",
+            level: "medium",
+            hasImage: true,
+            imageUrl: GLANDS_IMAGE_URL,
+            explanation: "الغدة الدرقية (Thyroid gland) تقع في مقدمة العنق، تتحكم في الأيض والنمو."
+        },
+        {
+            id: 5,
+            text: "الغدة التي ينتج عن القصور فيها مرض أديسون، يُشار إليها بالرقم:",
+            options: ["(3)", "(4)", "(5)", "(6)"],
+            answer: "(4)",
+            level: "hard",
+            hasImage: true,
+            imageUrl: GLANDS_IMAGE_URL,
+            explanation: "مرض أديسون ينتج عن قصور في الغدة الكظرية (الرقم 4)، مما يسبب نقص هرمون الكورتيزول والألدوستيرون."
+        },
+        // ---------- السؤال الأصلي س10 (هرمون مرقم 1) ----------
+        {
+            id: 10,
+            text: "استنادًا إلى الشكل المجاور، من الأمثلة على الهرمون المُشار إليه بالرقم (1) ؟",
+            options: ["بروجسترون، DNA", "تستوستيرون، mRNA", "نورأدرينالين، مستقبل الهرمون", "أنسولين، mRNA"],
+            answer: "نورأدرينالين، مستقبل الهرمون",
+            level: "medium",
+            hasImage: true,
+            imageUrl: HORMONE_IMAGE_URL,
+            explanation: "نورأدرينالين (ناقل عصبي وهرمون) يرتبط بمستقبلاته على الغشاء الخلوي."
+        },
+        // ---------- باقي الأسئلة من الملف الأصلي (س9، س11-س20) ----------
+        {
+            id: 9,
+            text: "أي من الهرمونات التالية يُعتبر مثالاً على هرمونين يُفرزان استجابة للضغط والتوتر (إجهاد)؟",
+            options: ["الغلو كاجون، الأدرينالين", "الإنسولين، البروجسترون", "الأدرينالين، التستوستيرون", "الإبينفرين، البروجسترون"],
+            answer: "الإبينفرين، البروجسترون",
+            level: "medium",
+            hasImage: false,
+            explanation: "الإبينفرين (الأدرينالين) يفرز استجابة للتوتر، والبروجسترون يرتبط بالضغط أحياناً."
+        },
+        {
+            id: 11,
+            text: "واحدة من الآتية ليست من عوامل بيئة الجسم الداخلية التي يسعى الجسم إلى الثبات النسبي فيها:",
+            options: ["درجة الحرارة", "كمية الماء، والمواد الأخرى", "تركيز الغلوكوز والرقم الهيدروجيني للدم", "الكتلة العضلية للجسم"],
+            answer: "الكتلة العضلية للجسم",
+            level: "easy",
+            hasImage: false,
+            explanation: "الثبات الداخلي (homeostasis) يشمل درجة الحرارة، الماء، pH، والغلوكوز، أما الكتلة العضلية فليست عاملاً يتم تنظيمها بشكل لحظي."
+        },
+        {
+            id: 12,
+            text: "المقارنة الصحيحة بين التغيُّرات التي تحدث في الجسم عند انخفاض أو ارتفاع درجة الحرارة عن معدَّلها الطبيعي:",
+            options: [
+                "عند انخفاض درجة الحرارة يحدث تضيُّق للوعاء الدموي، وانقباض للعضلة، وانتصاب الشعرة، والعرق يقل.",
+                "عند انخفاض درجة الحرارة يحدث توسُّع للوعاء الدموي، وانقباض للعضلة، وانتصاب الشعرة، والعرق يقل.",
+                "عند ارتفاع درجة الحرارة يحدث توسُّع للوعاء الدموي، انبساط للعضلة، وانتصاب الشعرة، والعرق يزيد.",
+                "عند ارتفاع درجة الحرارة يحدث توسُّع للوعاء الدموي، انبساط للعضلة، وانبساط الشعرة، والعرق يزيد."
+            ],
+            answer: "عند انخفاض درجة الحرارة يحدث تضيُّق للوعاء الدموي، وانقباض للعضلة، وانتصاب الشعرة، والعرق يقل.",
+            level: "medium",
+            hasImage: false,
+            explanation: "عند انخفاض الحرارة: تضيق أوعية + ارتعاش عضلي + انتصاب الشعر + قلة العرق للحفاظ على الحرارة."
+        },
+        {
+            id: 13,
+            text: "التفسير الصحيح لسبب لون البشرة الوردي في يوم حار:",
+            options: [
+                "بسبب اتساع الأوعية الدموية في الجلد وزيادة تدفق الدم فيها لنقل الحرارة إلى خارج الجسم وتبريده بتبخير العرق.",
+                "بسبب تضيُّق الأوعية الدموية في الجلد وزيادة تدفق الدم فيها لنقل الحرارة إلى خارج الجسم وتبريده بتبخير العرق.",
+                "بسبب اتساع الأوعية الدموية في الجلد وتقليل تدفق الدم فيها لنقل الحرارة إلى خارج الجسم وتبريده بتبخير العرق.",
+                "بسبب تضيُّق الأوعية الدموية في الجلد وتقليل تدفق الدم فيها لنقل الحرارة إلى خارج الجسم وتبريده بتبخير العرق."
+            ],
+            answer: "بسبب اتساع الأوعية الدموية في الجلد وزيادة تدفق الدم فيها لنقل الحرارة إلى خارج الجسم وتبريده بتبخير العرق.",
+            level: "easy",
+            hasImage: false,
+            explanation: "في الجو الحار، تتوسع الأوعية (تورد البشرة) وتزداد الدورة الدموية السطحية لفقد الحرارة."
+        },
+        {
+            id: 14,
+            text: "أي مما يلي ليست من أعراض الإكزيما؟",
+            options: ["الحكة الشديدة", "احمرار الجلد", "جفاف الجلد وظهور تشققات", "نمو خلايا الجلد بشكل غير منتظم"],
+            answer: "نمو خلايا الجلد بشكل غير منتظم",
+            level: "easy",
+            hasImage: false,
+            explanation: "أعراض الإكزيما: حكة، احمرار، جفاف وتشققات. النمو غير المنتظم للخلايا ليس عرضاً نموذجياً."
+        },
+        {
+            id: 15,
+            text: "يُعد العامل الرئيس للإصابة بسرطان الجلد:",
+            options: ["الحساسية الجلدية", "العدوى الفيروسية", "التعرض للأشعة فوق البنفسجية", "العوامل الوراثية فقط"],
+            answer: "التعرض للأشعة فوق البنفسجية",
+            level: "easy",
+            hasImage: false,
+            explanation: "الأشعة فوق البنفسجية (UV) هي المسبب الرئيسي لسرطان الجلد، وخاصةً التعرض المفرط للشمس."
+        },
+        {
+            id: 16,
+            text: "واحدة من العبارات التالية خاطئة فيما يتعلق بآلية التحكم في تركيز الغلوكوز في الدم:",
+            options: [
+                "تفرز البنكرياس هرمون الإنسولين عند زيادة تركيز الغلوكوز.",
+                "تفرز البنكرياس هرمون الغلوكاجون عند انخفاض تركيز الغلوكوز.",
+                "يعمل الإنسولين والغلوكاجون معا للحفاظ على تركيز الغلوكوز ضمن مستوياته الطبيعية في الدم، وينظم عملها آلية التغذية الراجعة الإيجابية.",
+                "الغلوكاجون يحفز تحلل الغليكوجين إلى غلوكوز، والإنسولين يحفز تصنيع الغليكوجين."
+            ],
+            answer: "يعمل الإنسولين والغلوكاجون معا للحفاظ على تركيز الغلوكوز ضمن مستوياته الطبيعية في الدم، وينظم عملها آلية التغذية الراجعة الإيجابية.",
+            level: "medium",
+            hasImage: false,
+            explanation: "الخطأ في عبارة 'التغذية الراجعة الإيجابية'، فالتحكم بغلوكوز الدم يتم عبر التغذية الراجعة السلبية."
+        },
+        {
+            id: 17,
+            text: "واحدة من الثنائيات التالية من وظائف هرمون الإنسولين:",
+            options: [
+                "يحفز تصنيع الغليكوجين، يحفز انتقال الغلوكوز من الدم إلى خلايا الجسم.",
+                "يحفز تحلل الغليكوجين، يحفز انتقال الغلوكوز من الدم إلى خلايا الجسم.",
+                "يحفز تصنيع الغليكوجين، يمنع انتقال الغلوكوز من الدم إلى خلايا الجسم.",
+                "يحفز تحلل الغليكوجين، يمنع انتقال الغلوكوز من الدم إلى خلايا الجسم."
+            ],
+            answer: "يحفز تصنيع الغليكوجين، يحفز انتقال الغلوكوز من الدم إلى خلايا الجسم.",
+            level: "easy",
+            hasImage: false,
+            explanation: "الإنسولين يخفض سكر الدم: يزيد امتصاص الخلايا للغلوكوز ويحفز تخزينه على شكل غليكوجين."
+        },
+        {
+            id: 18,
+            text: "قصور الغدة الدرقية يؤدي غالبًا إلى:",
+            options: ["فقدان الوزن غير المبرر", "زيادة الوزن", "التعرق المفرط", "القلق والعصبية"],
+            answer: "زيادة الوزن",
+            level: "easy",
+            hasImage: false,
+            explanation: "قصور الدرقية يبطئ الأيض، مما يسبب زيادة الوزن، إعياء، وبرودة."
+        },
+        {
+            id: 19,
+            text: "للمساعدة في الوقاية من اضطرابات الغدة الدرقية ينصح بـ:",
+            options: ["تناول الأطعمة الغنية باليود باعتدال", "ممارسة الرياضة الشديدة يوميًا", "النوم أقل من 6 ساعات يوميًا", "تجنب شرب الماء"],
+            answer: "تناول الأطعمة الغنية باليود باعتدال",
+            level: "easy",
+            hasImage: false,
+            explanation: "اليود ضروري لصنع هرمونات الدرقية، تناوله باعتدال يحمي من تضخم الغدة ونقصها."
+        },
+        {
+            id: 20,
+            text: "أي مما يلي يُعد أول علاج رقمي بوصفة طبية حصل على موافقة إدارة الغذاء والدواء الأمريكية (FDA)؟",
+            options: ["برنامج Woebot", "تطبيق إنديفور آر إكس", "تقنية سومريست", "دواء لعلاج مرض أديسون"],
+            answer: "تطبيق إنديفور آر إكس",
+            level: "hard",
+            hasImage: false,
+            explanation: "EndeavorRx هو أول لعبة/علاج رقمي بوصفة طبية وافقت عليه FDA لعلاج ADHD عند الأطفال."
+        }
+    ];
+
+    let activeQuestions = [...FULL_QUESTION_SET];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+    const timeLimitSelect = document.getElementById('timeLimitSelect');
+
+    function filterQuestions() {
+        let diff = difficultySelect.value;
+        let filtered = [...FULL_QUESTION_SET];
+        if (diff === 'easy') filtered = filtered.filter(q => q.level === 'easy');
+        else if (diff === 'hard') filtered = filtered.filter(q => q.level === 'hard');
+        let maxCount = parseInt(qCountSelect.value, 10);
+        if (filtered.length === 0) filtered = [...FULL_QUESTION_SET];
+        activeQuestions = filtered.slice(0, maxCount);
+        if (activeQuestions.length === 0) activeQuestions = FULL_QUESTION_SET.slice(0, 10);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) {
+            examPanelDiv.innerHTML = '<div class="question-text">لا توجد أسئلة متاحة</div>';
+            return;
+        }
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>السؤال ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge"><i class="fas fa-chart-simple"></i> ${q.level === 'easy' ? 'سهل' : (q.level === 'hard' ? 'صعب' : 'متوسط')}</span></div>`;
+        
+        // إضافة الصورة إذا كان السؤال يحتوي عليها
+        if (q.hasImage && q.imageUrl) {
+            html += `<div class="question-image"><img src="${q.imageUrl}" alt="الشكل التوضيحي للسؤال" loading="lazy"></div>`;
+        }
+        
+        html += `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}"><strong>${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}</strong><br>✔ الإجابة الصحيحة: ${q.answer}<br><span style="font-size:0.85rem;">📘 ${q.explanation}</span></div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box"><i class="fas fa-info-circle"></i> تم حفظ الإجابة. فعّل التغذية الفورية لرؤية التصحيح.</div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-right"></i> السابق</button><button class="nav-btn" id="nextBtn">التالي <i class="fas fa-arrow-left"></i></button></div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    function handleOptionClick(e) {
+        const opt = e.currentTarget.dataset.opt;
+        userAnswers[currentIndex] = opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let wrong = totalAnswered - correct;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        let timeLimit = parseInt(timeLimitSelect.value,10);
+        let timeMsg = (timeLimit>0 && elapsed>timeLimit) ? " (انتهى الوقت!)" : "";
+        statsPanelDiv.innerHTML = `<div class="stats-card"><div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value">${correct}</span></div><div class="stat-row"><span><i class="fas fa-times-circle"></i> الإجابات الخاطئة</span><span class="stat-value">${wrong}</span></div><div class="stat-row"><span><i class="fas fa-percent"></i> نسبة النجاح</span><span class="stat-value">${percent}%</span></div><div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المستغرق</span><span class="stat-value">${elapsed} دقيقة${timeMsg}</span></div></div><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-link"><i class="fab fa-telegram"></i></a></div><div class="footer-note">اختبار الأحياء · الغدد الصماء والهرمونات · أ. محمد بطاينة</div>`;
+    }
+
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active'); alert('⚙️ استخدم القوائم أعلاه لتغيير عدد الأسئلة، الصعوبة، أو التغذية الفورية.'); }
+    }
+
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', ()=>{ filterQuestions(); });
+    difficultySelect.addEventListener('change', ()=>{ filterQuestions(); });
+    timeLimitSelect.addEventListener('change', ()=>{ updateStatsDisplay(); });
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    
+    filterQuestions();
+    updateStatsDisplay();
+</script>
+</body>
+</html>
